@@ -76,4 +76,13 @@ public class CartServiceTest {
 
         assertFalse(cartService.isEmpty());
     }
+
+    @Test
+    void shouldReturnZeroForUnknownProduct() {
+
+    CartService cartService = new CartService();
+
+    assertEquals(0, cartService.getQuantity(99999));
+
+}
 }
