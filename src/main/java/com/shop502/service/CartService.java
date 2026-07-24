@@ -25,4 +25,12 @@ public class CartService {
     public boolean isEmpty() {
         return cart.isEmpty();
     }
+
+    public Map<Integer, Integer> getProducts() {
+        return cart;
+    }
+
+    public boolean containsProduct(int productId) {
+        return cart.containsKey(productId);
+    }
 }

@@ -62,4 +62,18 @@ public class CartServiceTest {
         assertEquals(5, cartService.getQuantity(12345));
         assertEquals(10, cartService.getQuantity(456));
     }
+
+    @Test
+    void shouldKeepDifferentProductsInCart() {
+        
+        CartService cartService = new CartService();
+
+        cartService.addProduct(12345, 5);
+        cartService.addProduct(456, 10);
+
+        assertEquals(5, cartService.getQuantity(12345));
+        assertEquals(10, cartService.getQuantity(456));
+
+        assertFalse(cartService.isEmpty());
+    }
 }
