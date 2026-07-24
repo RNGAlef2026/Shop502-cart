@@ -1,0 +1,11 @@
+# Maven
+target/
+
+# VS Code
+.vscode/
+
+# Archivos compilados
+*.class
+
+# Logs
+*.log
