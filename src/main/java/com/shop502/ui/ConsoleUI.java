@@ -78,23 +78,20 @@ public class ConsoleUI {
 
     private void printCart() {
 
-        if (cartService.isEmpty()) {
-            System.out.println("Tu carrito está vacío.");
-            return;
-        }
-
-        System.out.println("Tu carrito es:");
-
-        for (Map.Entry<Integer, Integer> item : cartService.getProducts().entrySet()) {
-
-            System.out.println("- "
-                    + item.getKey()
-                    + " con "
-                    + item.getValue()
-                    + " unidades");
-
-        }
-
+    if (cartService.isEmpty()) {
+        System.out.println("Tu carrito está vacío.");
+        return;
     }
+
+    System.out.println("Tu carrito es:");
+
+    for (Map.Entry<Integer, Integer> item : cartService.getProducts().entrySet()) {
+        System.out.println("  - "
+                + item.getKey()
+                + " con "
+                + item.getValue()
+                + " unidades");
+    }
+}
 
 }

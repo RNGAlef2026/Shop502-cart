@@ -84,5 +84,14 @@ public class CartServiceTest {
 
     assertEquals(0, cartService.getQuantity(99999));
 
-}
+    }
+
+    @Test
+    void shouldBeEmptyWhenNoProductsExist() {
+
+        CartService cartService = new CartService();
+
+        assertTrue(cartService.isEmpty());
+    } 
+
 }
