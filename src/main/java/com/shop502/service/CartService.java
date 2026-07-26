@@ -1,28 +1,62 @@
 package com.shop502.service;
 
+import com.shop502.model.Cart;
+import com.shop502.model.CartItem;
+
 import java.util.HashMap;
 import java.util.Map;
 
 public class CartService {
 
-    private final Map<Integer, Integer> cart = new HashMap<>();
+    private final Cart cart = new Cart();
 
     public void addProduct(int productId, int quantity) {
 
-        int newQuantity = cart.getOrDefault(productId, 0) + quantity;
+        CartItem item = cart.getItem(productId);
 
-        if (newQuantity <= 0) {
-            cart.remove(productId);
-        } else {
-            cart.put(productId, newQuantity);
+        if (item == null) {
+
+            if (quantity > 0) {
+                cart.addItem(new CartItem(productId, quantity));
+            }
+
+            return;
+        }
+
+        item.addQuantity(quantity);
+
+        if (item.getQuantity() <= 0) {
+            cart.removeItem(productId);
         }
     }
 
     public int getQuantity(int productId) {
-        return cart.getOrDefault(productId, 0);
+
+        CartItem item = cart.getItem(productId);
+
+        if (item == null) {
+            return 0;
+        }
+
+        return item.getQuantity();
     }
 
     public boolean isEmpty() {
         return cart.isEmpty();
+    }
+
+    public boolean containsProduct(int productId) {
+        return cart.contains(productId);
+    }
+
+    public Map<Integer, Integer> getProducts() {
+
+        Map<Integer, Integer> products = new HashMap<>();
+
+        for (CartItem item : cart.getItems()) {
+            products.put(item.getProductId(), item.getQuantity());
+        }
+
+        return products;
     }
 }

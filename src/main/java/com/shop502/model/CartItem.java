@@ -1,17 +1,17 @@
 package com.shop502.model;
 
 public class CartItem {
-    
-    private final int productID;
+
+    private final int productId;
     private int quantity;
 
-    public CartItem(int productID, int quantity) {
-        this.productID = productID;
+    public CartItem(int productId, int quantity) {
+        this.productId = productId;
         this.quantity = quantity;
     }
 
     public int getProductId() {
-        return productID;
+        return productId;
     }
 
     public int getQuantity() {
@@ -24,6 +24,5 @@ public class CartItem {
 
     public void setQuantity(int quantity) {
         this.quantity = quantity;
-    } 
-
+    }
 }
